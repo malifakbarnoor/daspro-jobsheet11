@@ -23,16 +23,61 @@ public class Kafe13 {
         int hargaTotal = hargaItems[pilihanMenu-1] * banyakItem;
         return hargaTotal;
     }
+    public static int hitungDiskon(int totalKeseluruhan, String kodePromo, boolean isMember) {
+        int diskon = 0;
+
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            diskon = totalKeseluruhan * 50 / 100;
+
+        } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+            diskon = totalKeseluruhan * 30 / 100;
+
+        } else {
+            System.out.println("Kode promo invalid!");
+        }
+
+        if (isMember == true) {
+            diskon += totalKeseluruhan * 10 / 100;
+        }
+        return diskon;
+
+    }
     public static void main(String[] args) {
        Scanner sc = new Scanner(System.in);
        menu("Andi", true);
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+       boolean isMember = true;
+       int totalKeseluruhan = 0;
+       String pesanLain = "y";
+
+       while (pesanLain.equalsIgnoreCase("y")) {
+        System.out.print("Masukkan nomor menu yang ingin anda pesan: ");
         int pilihanMenu = sc.nextInt();
+
+        if (pilihanMenu < 1 || pilihanMenu >6) {
+            System.out.println("Menu tidak  tersedia, silahkan input ulang!");
+            continue;
+        }
+
         System.out.print("Masukkan jumlah item yang ingin dipesan: ");
         int banyakItem = sc.nextInt();
 
-        int totalBayar = hitungTotalHarga13(pilihanMenu, banyakItem);
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+
+        int subTotal = hitungTotalHarga13(pilihanMenu, banyakItem);
+        totalKeseluruhan += subTotal;
+
+        System.out.print("\nApakah Anda ingin memesan menu lain? (y/n): ");
+        pesanLain = sc.next();
+       }
+       System.out.print("Masukkan kode promo: ");
+       String kodePromo = sc.next();
+
+       int totalDiskon = hitungDiskon(totalKeseluruhan, kodePromo, isMember);
+       int totalBayar = totalKeseluruhan - totalDiskon;
+
+       System.out.println("\nTotal harga: Rp" + totalKeseluruhan);
+       System.out.println("Besar diskon: Rp" + totalDiskon);
+       System.out.println("Total yang harus dibayar: Rp" + totalBayar);
+       sc.close();
     }
 }
 

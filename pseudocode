@@ -1,0 +1,87 @@
+//FUNCTION hitungNilaiAkhir(kuis : REAL, uts : REAL, uas : REAL, rataTugas : REAL) : REAL
+ALGORITMA
+    RETURN (0.35 * kuis) + (0.15 * uts) + (0.30 * uas) + (0.20 * rataTugas)
+END FUNCTION
+
+//FUNCTION tentukanStatus(na : REAL) : STRING
+ALGORITMA
+    IF na > 50 THEN
+        RETURN "LULUS"
+    ELSE
+        RETURN "TIDAK LULUS"
+    ENDIF
+END FUNCTION
+
+//FUNCTION inputNilaiValid(label : STRING) : REAL
+DEKLARASI
+    nilai : REAL
+ALGORITMA
+    DO
+        OUTPUT "Masukkan ", label, " (0-100): "
+        INPUT nilai
+        IF nilai < 0 OR nilai > 100 THEN
+            OUTPUT "Nilai tidak valid! Harus antara 0 sampai 100."
+        ENDIF
+    WHILE nilai < 0 OR nilai > 100
+    RETURN nilai
+END FUNCTION
+
+// PROGRAM UTAMA (MAIN) ---
+
+MAIN
+DEKLARASI
+    nama, status : STRING
+    lanjut : CHAR
+    kuis, uts, uas, tugas, totalTugas, rataTugas, na : REAL
+    i, jmlMahasiswa, jmlLulus, jmlTidakLulus : INTEGER
+
+ALGORITMA
+    jmlMahasiswa <- 0
+    jmlLulus <- 0
+    jmlTidakLulus <- 0
+
+    DO
+        OUTPUT "Masukkan Nama Mahasiswa: "
+        INPUT nama
+
+        // Input dan validasi komponen nilai memanggil function inputNilaiValid
+        kuis <- inputNilaiValid("Nilai Kuis")
+        uts <- inputNilaiValid("Nilai UTS")
+        uas <- inputNilaiValid("Nilai UAS")
+
+        // Input dan validasi 5 nilai tugas
+        totalTugas <- 0
+        FOR i <- 1 TO 5 STEP 1 DO
+            tugas <- inputNilaiValid("Nilai Tugas ke-" + i)
+            totalTugas <- totalTugas + tugas
+        ENDFOR
+        rataTugas <- totalTugas / 5.0
+
+        // Memanggil kedua function utama sesuai ketentuan
+        na <- hitungNilaiAkhir(kuis, uts, uas, rataTugas)
+        status <- tentukanStatus(na)
+
+        // Menghitung rekapitulasi
+        jmlMahasiswa <- jmlMahasiswa + 1
+        IF status = "LULUS" THEN
+            jmlLulus <- jmlLulus + 1
+        ELSE
+            jmlTidakLulus <- jmlTidakLulus + 1
+        ENDIF
+
+        // Menampilkan hasil individu
+        OUTPUT "Nilai Akhir ", nama, ": ", na
+        OUTPUT "Status: ", status
+
+        // Tanya lanjut atau berhenti
+        OUTPUT "Tambah mahasiswa? (y/t): "
+        INPUT lanjut
+
+    WHILE lanjut = 'y' OR lanjut = 'Y'
+
+    // Menampilkan rekap akhir kelas
+    OUTPUT "=== REKAPITULASI NILAI KELAS ==="
+    OUTPUT "Jumlah Mahasiswa  : ", jmlMahasiswa
+    OUTPUT "Jumlah Lulus      : ", jmlLulus
+    OUTPUT "Jumlah Tidak Lulus: ", jmlTidakLulus
+END MAIN

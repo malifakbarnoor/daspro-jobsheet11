@@ -7,6 +7,5 @@ static void daftarPengunjung (int nomorMeja, String... namaPengunjung) {
 }
 
 public static void main (String[] args) {
-     String[] tamu = {"Ali", "Budi", "Citra"};
      daftarPengunjung(15, "Andi");
 }
